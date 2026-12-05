@@ -20,8 +20,8 @@ Work log for the IDX Exchange AWS Cloud Engineer intern track. Over 12 weeks I t
 | 07 | Lambda, API Gateway, SQS | Serverless read path | ✅ |
 | 08 | Terraform | Infrastructure as code | ✅ |
 | 09 | Docker, ECR, ECS Fargate | Containerized | ✅ |
-| 10 | GitHub Actions CI/CD with OIDC | Automated releases | ☐ |
-| 11 | CloudWatch, Well-Architected, cost | Dashboards and alarms | ☐ |
+| 10 | GitHub Actions CI/CD with OIDC | Automated releases | ✅ |
+| 11 | CloudWatch, Well-Architected, cost | Dashboards and alarms | ✅ |
 | 12 | Capstone | Production-ready | ☐ |
 
 ---
