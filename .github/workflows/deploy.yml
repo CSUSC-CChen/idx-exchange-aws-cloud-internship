@@ -1,0 +1,46 @@
+name: Deploy PropertyLite to ECS
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "propertylite/**"
+      - ".github/workflows/deploy.yml"
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+env:
+  AWS_REGION: us-east-1
+  ECR_REGISTRY: 478815938124.dkr.ecr.us-east-1.amazonaws.com
+  ECR_REPO: property-api
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::478815938124:role/github-actions-deploy-role
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Log in to ECR
+        run: aws ecr get-login-password --region $AWS_REGION | docker login --username AWS --password-stdin $ECR_REGISTRY
+
+      - name: Build and push image
+        run: |
+          cd propertylite
+          docker build -t $ECR_REPO .
+          docker tag $ECR_REPO:latest $ECR_REGISTRY/$ECR_REPO:latest
+          docker push $ECR_REGISTRY/$ECR_REPO:latest
+
+      - name: Force new ECS deployment
+        run: aws ecs update-service --cluster training-cluster --service property-api-service --force-new-deployment
