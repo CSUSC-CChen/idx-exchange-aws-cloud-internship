@@ -56,7 +56,7 @@ Drill on Dec 17, 2026, with a loop sending one request per second to `/health` (
 | Push to first 1.3 response | 152 s (build, image push, green tasks healthy) |
 | Gap between versions | 2 s, one request interval |
 | Whole deployment, including 5-minute bake | 7 min 19 s |
-| Failed requests during the deploy | ___ |
+| Failed requests during the deploy | 0 of 623 requests |
 | Rollback: stop command to 1.3 again | ___ s |
 | Failed requests during the rollback | ___ |
 
