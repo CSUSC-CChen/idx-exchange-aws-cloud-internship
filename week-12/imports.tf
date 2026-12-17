@@ -9,11 +9,6 @@ import {
 }
 
 import {
-  to = aws_dynamodb_table.properties
-  id = "Properties"
-}
-
-import {
   to = aws_iam_role.github_deploy
   id = "github-actions-deploy-role"
 }
