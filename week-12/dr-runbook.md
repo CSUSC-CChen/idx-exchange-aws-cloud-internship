@@ -37,5 +37,7 @@ What the drill does not cover: it removes the tasks, not the AZ's network. In a 
 | ECS started a replacement task | 23:39:57 |
 | Replacement registered in the target group | 23:40:16 |
 | Service back at steady state | 23:40:25 |
+| Alarm email: ALARM | 23:42 |
+| Alarm email: OK | 23:43 |
 
-Times come from the ECS service events. Recovery took under a minute, so it fit inside one alarm period. The us-east-1b task served every request in the meantime. ECS placed the replacement back in us-east-1a, since the drill stops the task but leaves the AZ itself working.
+Times come from the ECS service events. The alarm emails came about two minutes after ECS had already recovered, because CloudWatch metrics arrive with a short delay. So the RTO comes from the ECS events, and the alarm shows the alert path works. The us-east-1b task served every request in the meantime. ECS placed the replacement back in us-east-1a, since the drill stops the task but leaves the AZ itself working.
