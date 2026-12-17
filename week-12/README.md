@@ -2,7 +2,7 @@
 
 PropertyLite runs on ECS Fargate behind an ALB, reads its listings from DynamoDB, and deploys through GitHub Actions with blue/green. Everything is in this one Terraform config. Nothing is clicked by hand.
 
-**Walkthrough video:** recorded Dec 17, 2026 in the IDX company Zoom room. IDX uploads it.
+**Walkthrough video:** made Dec 17, 2026 from this build's screenshots, with recorded narration, and submitted through the IDX form.
 
 ## Architecture
 
@@ -79,7 +79,9 @@ See `dr-runbook.md`.
 
 | Item | Cost |
 |---|---|
-| Capstone days total | $___ |
+| December to date (Dec 1 to 17, includes earlier December weeks) | $5.10 |
+| December forecast if the stack kept running | $11.25 |
+| Paid by | AWS credits |
 
 ## Screenshots
 
