@@ -45,7 +45,7 @@ def get_one(listing_id):
 
 @app.route("/health")
 def health():
-    return jsonify(status="ok", version="1.3")
+    return jsonify(status="ok", version="1.4")
 
 
 @app.route("/properties")
