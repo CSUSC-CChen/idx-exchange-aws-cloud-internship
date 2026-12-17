@@ -2,6 +2,8 @@
 
 PropertyLite runs on ECS Fargate behind an ALB, reads its listings from DynamoDB, and deploys through GitHub Actions with blue/green. Everything is in this one Terraform config. Nothing is clicked by hand.
 
+**Walkthrough video:** ___
+
 ## Architecture
 
 ```mermaid
@@ -44,9 +46,16 @@ flowchart LR
 
 ECS built-in blue/green with two target groups. Green tasks start next to blue, the ALB rule moves traffic once green passes health checks, and blue stays up for a 5-minute bake time so a rollback is instant.
 
+Drill on Dec 17, 2026, with a loop sending one request per second to `/health` (times in UTC).
+
 | Measurement | Result |
 |---|---|
-| Push to first 1.3 response | ___ s |
+| Push of 1.3 | 22:54:34 |
+| Last 1.2 response | 22:57:04 |
+| First 1.3 response | 22:57:06 |
+| Push to first 1.3 response | 152 s (build, image push, green tasks healthy) |
+| Gap between versions | 2 s, one request interval |
+| Whole deployment, including 5-minute bake | 7 min 19 s |
 | Failed requests during the deploy | ___ |
 | Rollback: stop command to 1.3 again | ___ s |
 | Failed requests during the rollback | ___ |
@@ -66,12 +75,6 @@ See `dr-runbook.md`.
 | Item | Cost |
 |---|---|
 | Capstone days total | $___ |
-
-## Practice exams
-
-| Exam | Score |
-|---|---|
-| | |
 
 ## Screenshots
 
