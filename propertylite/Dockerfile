@@ -4,4 +4,5 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY app.py rets_property_sample.csv ./
 EXPOSE 8080
-CMD ["python3", "app.py"]
+# gunicorn replaces the Flask dev server (a Week 11 review gap)
+CMD ["gunicorn", "--bind", "0.0.0.0:8080", "--workers", "2", "--access-logfile", "-", "app:app"]

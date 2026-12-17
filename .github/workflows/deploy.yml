@@ -40,7 +40,12 @@ jobs:
           cd propertylite
           docker build -t $ECR_REPO .
           docker tag $ECR_REPO:latest $ECR_REGISTRY/$ECR_REPO:latest
+          docker tag $ECR_REPO:latest $ECR_REGISTRY/$ECR_REPO:${{ github.sha }}
           docker push $ECR_REGISTRY/$ECR_REPO:latest
+          docker push $ECR_REGISTRY/$ECR_REPO:${{ github.sha }}
 
-      - name: Force new ECS deployment
+      # With the Week 12 service this starts a blue/green deployment:
+      # green tasks pull the new :latest image, the ALB moves traffic once
+      # they are healthy, and blue stays up for the 5-minute bake time.
+      - name: Start blue/green deployment
         run: aws ecs update-service --cluster training-cluster --service property-api-service --force-new-deployment

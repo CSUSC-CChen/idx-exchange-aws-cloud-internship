@@ -1,0 +1,78 @@
+# Week 12: Capstone
+
+PropertyLite runs on ECS Fargate behind an ALB, reads its listings from DynamoDB, and deploys through GitHub Actions with blue/green. Everything is in this one Terraform config. Nothing is clicked by hand.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    U[Client] -->|HTTP 80| ALB[ALB in public subnets<br/>us-east-1a and 1b]
+    ALB -->|production rule<br/>blue or green| T1[Fargate task<br/>private subnet 1a]
+    ALB --> T2[Fargate task<br/>private subnet 1b]
+    T1 -->|gateway endpoint| D[(DynamoDB<br/>Properties)]
+    T2 -->|gateway endpoint| D
+    T1 -->|NAT 1a| ECR[ECR and CloudWatch Logs]
+    T2 -->|NAT 1b| ECR
+    GH[GitHub Actions<br/>OIDC role] -->|push image, update service| ECR
+    CW[CloudWatch dashboard and alarms] -->|SNS email| E[Me]
+```
+
+## What changed since Week 11
+
+| Week 11 review gap | Week 12 fix |
+|---|---|
+| Single task, no load balancer | ALB with 2 tasks in 2 AZs, auto scaling from 2 to 4 at 60% CPU |
+| Flask dev server | gunicorn with 2 workers |
+| Tasks in public subnets with public IPs | Private subnets, NAT gateway per AZ, only the ALB is public |
+| App read a CSV baked into the image | App reads the Week 7 Properties table |
+| Unused NAT | NAT now carries image pulls and logs |
+| Deploy role and ECR made by hand | Both managed in Terraform |
+
+## Setup
+
+1. `cp terraform.tfvars.example terraform.tfvars` and add the alert email
+2. `terraform init && terraform apply`
+3. Confirm the SNS email
+4. `python3 week-12/seed_properties.py` from the repo root
+5. Push to main to deploy the app
+
+## Teardown
+
+`terraform destroy` in this folder. It removes everything, including the ECR repo and the Properties table.
+
+## Depth item 1: Blue/green deployments
+
+ECS built-in blue/green with two target groups. Green tasks start next to blue, the ALB rule moves traffic once green passes health checks, and blue stays up for a 5-minute bake time so a rollback is instant.
+
+| Measurement | Result |
+|---|---|
+| Push to first 1.3 response | ___ s |
+| Failed requests during the deploy | ___ |
+| Rollback: stop command to 1.3 again | ___ s |
+| Failed requests during the rollback | ___ |
+
+## Depth item 2: AZ failure drill
+
+See `dr-runbook.md`.
+
+| Measurement | Result |
+|---|---|
+| Failed requests while 1a was down | ___ |
+| RTO (2 healthy targets again) | ___ s |
+| RPO | 0 (DynamoDB replicates across AZs) |
+
+## Cost
+
+| Item | Cost |
+|---|---|
+| Capstone days total | $___ |
+
+## Practice exams
+
+| Exam | Score |
+|---|---|
+| | |
+
+## Screenshots
+
+`plan.png`, `apply-complete.png`, `vpc.png`, `ecs-service.png`, `target-group.png`, `actions-run.png`, `blue-green.png`, `dashboard.png`, `alarm.png`, `az-drill.png`, `billing-screenshot.png`, `destroy.png`
