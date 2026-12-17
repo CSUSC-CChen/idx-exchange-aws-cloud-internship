@@ -13,7 +13,7 @@ PropertyLite runs one Fargate task in each of us-east-1a and us-east-1b. If one 
 
 | | Target | Measured in the drill |
 |---|---|---|
-| RTO (back to 2 healthy targets) | 5 minutes | ___ |
+| RTO (back to 2 healthy targets) | 5 minutes | 29 s |
 | RPO (data lost) | 0 | 0 |
 | Failed requests | 0 | ___ |
 
@@ -33,7 +33,9 @@ What the drill does not cover: it removes the tasks, not the AZ's network. In a 
 
 | Event | Time |
 |---|---|
-| Stopped the us-east-1a task | |
-| Alarm went to ALARM | |
-| Replacement task healthy | |
-| Alarm back to OK | |
+| Stopped the us-east-1a task (target deregistered, draining) | 23:39:56 |
+| ECS started a replacement task | 23:39:57 |
+| Replacement registered in the target group | 23:40:16 |
+| Service back at steady state | 23:40:25 |
+
+Times come from the ECS service events. Recovery took under a minute, so it fit inside one alarm period.
