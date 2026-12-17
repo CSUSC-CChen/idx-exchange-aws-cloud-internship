@@ -57,8 +57,13 @@ Drill on Dec 17, 2026, with a loop sending one request per second to `/health` (
 | Gap between versions | 2 s, one request interval |
 | Whole deployment, including 5-minute bake | 7 min 19 s |
 | Failed requests during the deploy | 0 of 623 requests |
-| Rollback: stop command to 1.3 again | ___ s |
-| Failed requests during the rollback | ___ |
+| 1.4 first served (rollback test) | 23:06:55 |
+| Rollback command (`stop-service-deployment --stop-type ROLLBACK`) | 23:07:16 |
+| Last 1.4 response | 23:07:34 |
+| First 1.3 response after rollback | 23:07:35 |
+| Rollback: stop command to 1.3 again | 19 s |
+| Failed requests during the rollback | 0 |
+| ECS deployment status | Rollback successful |
 
 ## Depth item 2: AZ failure drill
 
