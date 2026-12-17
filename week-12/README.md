@@ -71,7 +71,7 @@ See `dr-runbook.md`.
 
 | Measurement | Result |
 |---|---|
-| Failed requests while 1a was down | ___ |
+| Failed requests while 1a was down | 0 |
 | RTO (stop to steady state, 2 tasks serving) | 29 s |
 | RPO | 0 (DynamoDB replicates across AZs) |
 
