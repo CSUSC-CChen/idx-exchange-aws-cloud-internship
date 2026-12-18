@@ -22,7 +22,7 @@ Work log for the IDX Exchange AWS Cloud Engineer intern track. Over 12 weeks I t
 | 09 | Docker, ECR, ECS Fargate | Containerized | ✅ |
 | 10 | GitHub Actions CI/CD with OIDC | Automated releases | ✅ |
 | 11 | CloudWatch, Well-Architected, cost | Dashboards and alarms | ✅ |
-| 12 | Capstone | Production-ready | ☐ |
+| 12 | Capstone | Production-ready | ✅ |
 
 ---
 
@@ -226,11 +226,9 @@ The data uses IDX Exchange's legacy RETS column names.
 
 ## Capstone
 
-_Filled in during Week 12._
-
 - Architecture diagram: `week-12/architecture.png`
-- Depth items chosen: _TBD_
-- Walkthrough recording: _link_
+- Depth items chosen: ECS blue/green deploys with a tested rollback, and an AZ failure drill. Results in `week-12/README.md` and `week-12/dr-runbook.md`
+- Walkthrough recording: submitted through the IDX form on Dec 17, 2026
 - Setup: `cd week-12 && terraform init && terraform apply`
 - Teardown: `cd week-12 && terraform destroy`
 
